@@ -231,8 +231,8 @@
 
     .hero-sub {
       font-family: "Cormorant Garamond", serif;
-      font-size: clamp(0.64rem, 2.9vw, 1.05rem);
-      letter-spacing: clamp(0.08em, 0.6vw, 0.26em);
+      font-size: clamp(0.55rem, 2.5vw, 0.95rem);
+      letter-spacing: clamp(0.05em, 0.45vw, 0.22em);
       color: var(--gold-light);
       text-transform: uppercase;
       margin-bottom: 12px;
@@ -369,7 +369,11 @@
       color: var(--muted);
       margin: -10px auto 22px;
       letter-spacing: 0.05em;
-      line-height: 1.6;
+      line-height: 1.7;
+    }
+
+    .dresscode-desc p {
+      margin: 0;
     }
 
     .swatch-row {
@@ -527,14 +531,10 @@
     }
 
     .step-text {
-      font-size: 0.94rem;
+      font-size: clamp(0.74rem, 3.2vw, 0.92rem);
       line-height: 1.65;
       color: var(--text);
-    }
-
-    .step-line-nowrap {
       white-space: nowrap;
-      font-size: clamp(0.75rem, 3.3vw, 0.94rem);
     }
 
     .step-highlight {
@@ -547,7 +547,7 @@
       background: linear-gradient(155deg, var(--forest) 0%, #142d20 100%);
       color: var(--cream);
       border-radius: 18px;
-      padding: 28px 20px;
+      padding: 28px 16px;
       text-align: center;
       border: 1px solid rgba(231, 207, 160, 0.4);
     }
@@ -562,6 +562,15 @@
     .game-box p {
       font-size: 0.88rem;
       color: rgba(248, 243, 233, 0.82);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .game-box p.game-desc-line {
+      margin-bottom: 4px;
+    }
+
+    .game-box p.game-desc-line:last-of-type {
       margin-bottom: 16px;
     }
 
@@ -569,11 +578,12 @@
       background: rgba(0, 0, 0, 0.28);
       border: 1px dashed rgba(231, 207, 160, 0.55);
       border-radius: 10px;
-      padding: 12px 14px;
+      padding: 12px 10px;
       font-family: monospace;
-      font-size: 0.95rem;
+      font-size: clamp(0.68rem, 3vw, 0.92rem);
       color: var(--gold-light);
-      word-break: break-all;
+      white-space: nowrap;
+      overflow-x: auto;
       margin-bottom: 18px;
     }
 
@@ -743,7 +753,10 @@
         <span>Dress Code</span>
         <h2>穿搭色卡建議</h2>
       </div>
-      <p class="dresscode-desc">建議搭配以下柔和低飽和色系，一起拍出質感聖誕合照</p>
+      <div class="dresscode-desc">
+        <p>建議搭配以下柔和低飽和色系</p>
+        <p>一起拍出質感聖誕合照🎄</p>
+      </div>
       <div class="swatch-row">
         <div class="swatch-item">
           <div class="swatch-circle" style="background: #8e4a4e;"></div>
@@ -784,7 +797,7 @@
         <div class="step-item">
           <div class="step-badge">STEP 1</div>
           <p class="step-text">
-            <span class="step-line-nowrap">禮物<span class="step-highlight">12/24(四)14:00前</span>放在3F會議室</span><br />
+            禮物<span class="step-highlight">12/24(四)14:00前</span>放在3F會議室<br />
             <span class="step-highlight">*金額要大於等於300元</span>
           </p>
         </div>
@@ -822,14 +835,15 @@
         <div class="step-item">
           <div class="step-badge">STEP 6</div>
           <p class="step-text">
-            <span class="step-line-nowrap"><strong>16:00~16:10</strong>介紹大家的禮物形容</span>
+            <strong>16:00~16:10</strong>介紹大家的禮物形容
           </p>
         </div>
 
         <div class="step-item">
           <div class="step-badge">STEP 7</div>
           <p class="step-text">
-            遊戲開始！依照排名按照順序挑選禮物（<span class="step-highlight">不可以碰，只可用眼睛挑選</span>）。
+            遊戲開始！依照排名按照順序挑選禮物<br />
+            (<span class="step-highlight">不可以碰，只可用眼睛挑選</span>)
           </p>
         </div>
       </div>
@@ -839,7 +853,8 @@
     <section class="section">
       <div class="game-box">
         <h3>🎮 遊戲房間入口</h3>
-        <p>請於 12/24 (四) 14:00 前點擊進入，取好 6～8 字飲料名稱後點選「進入房間」</p>
+        <p class="game-desc-line">請於 12/24 (四) 14:00 前點擊進入</p>
+        <p class="game-desc-line">取好 6～8 字飲料名稱後點選「進入房間」</p>
         <div class="link-display" id="gameUrlText">https://bingo-ra.vercel.app/r/AEOQIF</div>
         <div class="btn-row">
           <a
