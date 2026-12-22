@@ -55,6 +55,41 @@
       z-index: 1;
     }
 
+    /* 音樂開關懸浮按鈕 */
+    .music-btn {
+      position: fixed;
+      right: 18px;
+      bottom: 20px;
+      z-index: 60;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold-light);
+      background: rgba(27, 59, 43, 0.92);
+      color: var(--gold-light);
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(4px);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .music-btn:hover {
+      transform: scale(1.08);
+    }
+
+    .music-btn.playing {
+      animation: spinSlow 6s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
     /* 信封封面覆蓋層 */
     .envelope-overlay {
       position: fixed;
@@ -609,6 +644,12 @@
 <body>
   <canvas id="snow-canvas"></canvas>
 
+  <!-- 背景音樂 -->
+  <audio id="bgMusic" src="music.mp3" loop preload="auto" autoplay></audio>
+  <button class="music-btn" id="musicBtn" type="button" title="播放/暫停背景音樂" aria-label="播放或暫停背景音樂">
+    🔇
+  </button>
+
   <!-- 信封封面 -->
   <div class="envelope-overlay" id="envelope">
     <div class="envelope-card">
@@ -802,11 +843,49 @@
   <div class="toast" id="toast">已複製遊戲連結！</div>
 
   <script>
-    // 1. 拆開信封動畫
+    // 0. 背景音樂控制
+    const bgMusic = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+    bgMusic.volume = 0.5;
+
+    function updateMusicUI(isPlaying) {
+      if (isPlaying) {
+        musicBtn.textContent = "🎵";
+        musicBtn.classList.add("playing");
+      } else {
+        musicBtn.textContent = "🔇";
+        musicBtn.classList.remove("playing");
+      }
+    }
+
+    function tryPlayMusic() {
+      bgMusic
+        .play()
+        .then(() => updateMusicUI(true))
+        .catch(() => updateMusicUI(false));
+    }
+
+    // 嘗試進頁自動播放
+    window.addEventListener("load", tryPlayMusic);
+
+    // 點擊音樂按鈕切換播放/暫停
+    musicBtn.addEventListener("click", () => {
+      if (bgMusic.paused) {
+        tryPlayMusic();
+      } else {
+        bgMusic.pause();
+        updateMusicUI(false);
+      }
+    });
+
+    // 1. 拆開信封動畫（同時觸發播放背景音樂）
     const envelope = document.getElementById("envelope");
     const openBtn = document.getElementById("openBtn");
     openBtn.addEventListener("click", () => {
       envelope.classList.add("opened");
+      if (bgMusic.paused) {
+        tryPlayMusic();
+      }
     });
 
     // 2. 倒數計時器（目標：2026/12/24 16:00:00 台灣時間）
