@@ -209,7 +209,7 @@
         linear-gradient(170deg, var(--forest) 0%, #142c20 100%);
       color: var(--cream);
       text-align: center;
-      padding: 54px 24px 48px;
+      padding: 54px 16px 48px;
       border-bottom: 4px solid var(--gold);
     }
 
@@ -247,10 +247,11 @@
     }
 
     .hero-quote {
-      font-size: 0.95rem;
+      font-size: clamp(0.76rem, 3.3vw, 0.92rem);
       color: rgba(248, 243, 233, 0.85);
-      letter-spacing: 0.08em;
+      letter-spacing: 0.04em;
       margin-bottom: 28px;
+      white-space: nowrap;
     }
 
     /* 倒數計時 */
@@ -363,32 +364,35 @@
     /* Dress Code 色卡區塊 */
     .dresscode-desc {
       text-align: center;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--muted);
       margin: -10px auto 22px;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       line-height: 1.6;
     }
 
     .swatch-row {
       display: flex;
-      justify-content: center;
+      justify-content: space-between;
       align-items: flex-start;
-      gap: 18px;
-      flex-wrap: wrap;
+      gap: 8px;
+      flex-wrap: nowrap;
+      max-width: 480px;
+      margin: 0 auto;
     }
 
     .swatch-item {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
-      width: 68px;
+      gap: 6px;
+      flex: 1;
+      min-width: 0;
     }
 
     .swatch-circle {
-      width: 56px;
-      height: 56px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
       border: 3px solid var(--paper);
       box-shadow:
@@ -403,18 +407,20 @@
 
     .swatch-name {
       font-family: "Noto Serif TC", serif;
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       font-weight: 600;
       color: var(--text);
-      letter-spacing: 0.06em;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
     }
 
     .swatch-en {
       font-family: "Cormorant Garamond", serif;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--muted);
-      letter-spacing: 0.06em;
-      margin-top: -6px;
+      letter-spacing: 0.02em;
+      margin-top: -4px;
+      white-space: nowrap;
     }
 
     .btn-row {
@@ -467,13 +473,13 @@
     /* 7 步驟時間軸 */
     .timeline {
       position: relative;
-      padding-left: 28px;
+      padding-left: 26px;
     }
 
     .timeline::before {
       content: "";
       position: absolute;
-      left: 9px;
+      left: 8px;
       top: 6px;
       bottom: 6px;
       width: 2px;
@@ -486,7 +492,7 @@
       background: var(--cream);
       border: 1px solid rgba(200, 162, 93, 0.3);
       border-radius: 14px;
-      padding: 14px 16px;
+      padding: 14px 14px;
     }
 
     .step-item:last-child {
@@ -496,7 +502,7 @@
     .step-item::before {
       content: "";
       position: absolute;
-      left: -25px;
+      left: -24px;
       top: 20px;
       width: 12px;
       height: 12px;
@@ -520,9 +526,14 @@
     }
 
     .step-text {
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       line-height: 1.65;
       color: var(--text);
+    }
+
+    .step-line-nowrap {
+      white-space: nowrap;
+      font-size: clamp(0.76rem, 3.35vw, 0.94rem);
     }
 
     .step-highlight {
@@ -626,17 +637,25 @@
         grid-template-columns: 1fr;
       }
       .section {
-        padding: 30px 18px;
+        padding: 30px 14px;
       }
       .swatch-row {
-        gap: 12px;
-      }
-      .swatch-item {
-        width: 56px;
+        gap: 4px;
       }
       .swatch-circle {
-        width: 48px;
-        height: 48px;
+        width: 42px;
+        height: 42px;
+        border-width: 2px;
+      }
+      .swatch-name {
+        font-size: 0.76rem;
+      }
+      .swatch-en {
+        font-size: 0.58rem;
+        letter-spacing: 0;
+      }
+      .step-item {
+        padding: 12px 12px;
       }
     }
   </style>
@@ -728,27 +747,27 @@
         <div class="swatch-item">
           <div class="swatch-circle" style="background: #8e4a4e;"></div>
           <span class="swatch-name">酒紅</span>
-          <span class="swatch-en">Burgundy</span>
+          <span class="swatch-en">#8E4A4E</span>
         </div>
         <div class="swatch-item">
           <div class="swatch-circle" style="background: #4f6b5c;"></div>
           <span class="swatch-name">霧綠</span>
-          <span class="swatch-en">Sage</span>
+          <span class="swatch-en">#4F6B5C</span>
         </div>
         <div class="swatch-item">
           <div class="swatch-circle" style="background: #363432;"></div>
           <span class="swatch-name">炭黑</span>
-          <span class="swatch-en">Charcoal</span>
+          <span class="swatch-en">#363432</span>
         </div>
         <div class="swatch-item">
           <div class="swatch-circle" style="background: #9a9690;"></div>
           <span class="swatch-name">暖灰</span>
-          <span class="swatch-en">Warm Gray</span>
+          <span class="swatch-en">#9A9690</span>
         </div>
         <div class="swatch-item">
           <div class="swatch-circle" style="background: #f0ebe1;"></div>
           <span class="swatch-name">米白</span>
-          <span class="swatch-en">Ivory</span>
+          <span class="swatch-en">#F0EBE1</span>
         </div>
       </div>
     </section>
@@ -764,14 +783,16 @@
         <div class="step-item">
           <div class="step-badge">STEP 1</div>
           <p class="step-text">
-            禮物於 <span class="step-highlight">12/24 (四) 14:00 前</span>放在 3F 會議室（金額要<span class="step-highlight">大於等於 300 元</span>）。
+            <span class="step-line-nowrap">禮物<span class="step-highlight">12/24(四)14:00前</span>放在3F會議室</span><br />
+            <span class="step-highlight">*金額要大於等於300元</span>
           </p>
         </div>
 
         <div class="step-item">
           <div class="step-badge">STEP 2</div>
           <p class="step-text">
-            禮物上方貼上<strong>形容詞提示</strong>（不可以明講，舉例來說：實用的、食用的）。
+            禮物上方貼上<strong>形容詞提示</strong><br />
+            (不可以明講，舉例來說實用的)
           </p>
         </div>
 
@@ -785,7 +806,8 @@
         <div class="step-item">
           <div class="step-badge">STEP 4</div>
           <p class="step-text">
-            想一個 <strong>6～8 字的飲料名稱</strong>（記得點選「<span class="step-highlight">進入房間</span>」）。
+            想一個<strong>6~8字的飲料名稱</strong><br />
+            (記得點選"<span class="step-highlight">進入房間</span>")
           </p>
         </div>
 
@@ -799,7 +821,7 @@
         <div class="step-item">
           <div class="step-badge">STEP 6</div>
           <p class="step-text">
-            <strong>16:00～16:10</strong> 先介紹大家的禮物形容詞。
+            <span class="step-line-nowrap"><strong>16:00~16:10</strong>介紹大家的禮物形容</span>
           </p>
         </div>
 
