@@ -666,7 +666,7 @@
   <!-- 背景音樂 -->
   <audio id="bgMusic" src="music.mp3.mp3" loop preload="auto" autoplay></audio>
   <button class="music-btn" id="musicBtn" type="button" title="播放/暫停背景音樂" aria-label="播放或暫停背景音樂">
-    🔇
+    🎵
   </button>
 
   <!-- 信封封面 -->
@@ -871,13 +871,8 @@
     bgMusic.volume = 0.5;
 
     function updateMusicUI(isPlaying) {
-      if (isPlaying) {
-        musicBtn.textContent = "🎵";
-        musicBtn.classList.add("playing");
-      } else {
-        musicBtn.textContent = "🔇";
-        musicBtn.classList.remove("playing");
-      }
+      musicBtn.textContent = isPlaying ? "🎵" : "🔇";
+      musicBtn.classList.toggle("playing", isPlaying);
     }
 
     function tryPlayMusic() {
@@ -887,8 +882,15 @@
         .catch(() => updateMusicUI(false));
     }
 
-    // 嘗試進頁自動播放
+    // 嘗試進頁自動播放；若被瀏覽器擋下，等首次互動再播
     window.addEventListener("load", tryPlayMusic);
+    document.addEventListener(
+      "pointerdown",
+      () => {
+        if (bgMusic.paused) tryPlayMusic();
+      },
+      { once: true }
+    );
 
     // 點擊音樂按鈕切換播放/暫停
     musicBtn.addEventListener("click", () => {
